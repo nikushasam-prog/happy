@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Romantic Birthday Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="hearts-bg" aria-hidden="true"></div>
+
+  <main class="container">
+    <header>
+      <h1>С Днём Рождения — романтическая открытка</h1>
+      <p class="lead">Открой конверт, напиши персональное сообщение и укрась момент фотографиями и картой воспоминаний.</p>
+    </header>
+
+    <section class="card-area">
+      <div id="envelope" class="envelope">
+        <div class="flap"></div>
+        <div class="letter">
+          <div id="messageDisplay" class="message elegant" contenteditable="false">Твое личное послание появится здесь...</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label>Введите имя получателя<br><input id="recipient" placeholder="Дорогая/Дорогой" /></label>
+        <label>Введите ваше персональное сообщение<br><textarea id="messageInput" placeholder="Напишите что-то от сердца..."></textarea></label>
+        <button id="openBtn">Открыть конверт</button>
+        <label>Дата праздника<br><input type="date" id="specialDate" /></label>
+        <div id="countdown" class="countdown">—</div>
+        <button id="poemBtn">Сгенерировать тайное романтическое стихотворение</button>
+        <button id="playMusicBtn">Включить милую пианино-мелодию</button>
+      </div>
+    </section>
+
+    <section class="gallery-section">
+      <h2>Галерея</h2>
+      <input type="file" id="photos" accept="image/*" multiple />
+      <div id="gallery" class="gallery bordered default-border"></div>
+      <div class="borders">
+        <label><input type="radio" name="border" value="default" checked /> Обычная рамка</label>
+        <label><input type="radio" name="border" value="floral1" /> Цветочная 1</label>
+        <label><input type="radio" name="border" value="floral2" /> Цветочная 2</label>
+      </div>
+    </section>
+
+    <section class="map-section">
+      <h2>Виртуальная карта</h2>
+      <p>Кликните по карте чтобы закрепить любимое место.</p>
+      <div id="map" style="height:320px;"></div>
+      <div id="pinsList" class="pins"></div>
+    </section>
+
+    <footer>
+      <p>Сделано с любовью ❤️ · Сохранено локально в вашем браузере</p>
+      <p>Сайт доступен как статический сайт в этом репозитории.</p>
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
